@@ -1,0 +1,931 @@
+#msb-pane-passes {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+#msb-pane-passes.msb-pane-active {
+  display: flex;
+}
+
+.spp-filter-toggle {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 18px 28px 18px 28px;
+  background: none;
+  border: none;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.08);
+  border-bottom: none;
+  cursor: pointer;
+  transition: background 0.12s;
+  box-sizing: border-box;
+}
+
+/* Hover lights the chevron accent rather than washing the header background —
+   matches the SDR panel's section accordions (.sdr-scanner-header-row). */
+.spp-filter-toggle:hover .spp-filter-toggle-icon {
+  color: var(--accent-text);
+}
+
+.spp-filter-toggle-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.spp-filter-toggle-icon {
+  display: flex;
+  align-items: center;
+  color: rgba(var(--ink-rgb), 0.3);
+  transition:
+    transform 0.2s ease,
+    color 0.15s;
+  flex-shrink: 0;
+  transform: rotate(-90deg);
+}
+
+.spp-filter-toggle.expanded .spp-filter-toggle-icon {
+  transform: rotate(0deg);
+  color: var(--accent-text);
+}
+
+.spp-filter-toggle-left > span:last-child {
+  font-family: var(--font-primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: rgba(var(--ink-rgb), 0.35);
+  text-transform: uppercase;
+  transition: color 0.15s;
+}
+
+.spp-filter-toggle.expanded .spp-filter-toggle-left > span:last-child {
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+.spp-filter-summary {
+  font-family: var(--font-primary);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: rgba(var(--ink-rgb), 0.25);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.spp-filter-toggle.expanded .spp-filter-summary {
+  opacity: 0;
+}
+
+.spp-filter-body {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 0 28px 0 28px;
+  border-bottom: none;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition:
+    max-height 0.2s ease,
+    opacity 0.2s ease,
+    padding 0.2s ease;
+}
+
+.spp-filter-body.expanded {
+  max-height: 400px;
+  opacity: 1;
+  padding: 20px 28px 22px 28px;
+}
+
+.spp-section-label {
+  font-family: var(--font-primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: rgba(var(--ink-rgb), 0.25);
+  text-transform: uppercase;
+}
+
+#spp-category-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.spp-cat-btn {
+  background: rgba(var(--ink-rgb), 0.08);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(var(--ink-rgb), 0.5);
+  padding: 0 10px;
+  height: 28px;
+  text-transform: uppercase;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+.spp-cat-btn:hover {
+  background: rgba(var(--ink-rgb), 0.15);
+  color: var(--ink-strong);
+}
+
+.spp-cat-btn.active {
+  background: rgba(var(--ink-rgb), 0.08);
+  color: var(--accent-text);
+}
+
+.spp-cat-btn.active:hover {
+  background: rgba(var(--ink-rgb), 0.15);
+  color: var(--accent-text);
+}
+
+/* Category filter chips above the passes list — styled to match the SDR
+   scanner group chips. */
+.spp-cat-filter-row {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 20px 24px 12px;
+}
+
+.spp-cat-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 14px;
+  background: rgba(var(--ink-rgb), 0.06);
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-family: var(--font-primary, 'Barlow', sans-serif);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(var(--ink-rgb), 0.7);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.spp-cat-filter-chip:hover {
+  background: rgba(var(--ink-rgb), 0.12);
+  color: var(--accent-text);
+}
+
+.spp-cat-filter-chip.spp-cat-filter-chip-active {
+  color: var(--accent-text);
+  background: rgba(var(--accent-rgb), 0.12);
+  border-color: transparent;
+}
+
+.spp-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spp-filter-label {
+  font-family: var(--font-primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(var(--ink-rgb), 0.35);
+  text-transform: uppercase;
+  flex-shrink: 0;
+  min-width: 90px;
+}
+
+#spp-elevation-slider {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--surface);
+  outline: none;
+  border: none;
+}
+
+#spp-elevation-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 1px 4px rgba(var(--shadow-rgb), 0.5);
+}
+
+#spp-elevation-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 1px 4px rgba(var(--shadow-rgb), 0.5);
+}
+
+#spp-elevation-slider::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--surface);
+}
+
+.spp-filter-value {
+  font-family: var(--font-primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-text);
+  min-width: 28px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.spp-seg-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.spp-seg-btn {
+  background: rgba(var(--ink-rgb), 0.08);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(var(--ink-rgb), 0.5);
+  padding: 0 10px;
+  height: 28px;
+  text-transform: uppercase;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+.spp-seg-btn:hover {
+  background: rgba(var(--ink-rgb), 0.15);
+  color: var(--ink-strong);
+}
+
+.spp-seg-btn.active {
+  background: rgba(var(--ink-rgb), 0.08);
+  color: var(--accent-text);
+}
+
+.spp-seg-btn.active:hover {
+  background: rgba(var(--ink-rgb), 0.15);
+  color: var(--accent-text);
+}
+
+#spp-status-bar {
+  flex-shrink: 0;
+  font-family: var(--font-primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(var(--ink-rgb), 0.22);
+  text-transform: uppercase;
+  padding: 32px 28px 8px 28px;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+}
+
+#spp-status-bar.spp-loading {
+  color: var(--accent-text);
+}
+
+#spp-list {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+#spp-list::-webkit-scrollbar {
+  display: none;
+}
+
+.spp-pass-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.spp-pass-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 52px 13px 28px;
+  /* Disclosure button reset — the header is a full-width <button>. */
+  width: 100%;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.spp-pass-card:first-child .spp-pass-card-header {
+  padding-top: 18px;
+}
+
+/* Hover lights the chevron accent instead of washing the card — see
+   .spp-pass-card:hover .spp-pass-chevron below. */
+.spp-pass-card:hover .spp-pass-chevron {
+  color: var(--accent-text);
+}
+
+.spp-pass-card.spp-expanded {
+  background: rgba(var(--ink-rgb), 0.04);
+}
+
+.spp-pass-chevron {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 44px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: rgba(var(--ink-rgb), 0.25);
+  transition:
+    transform 0.2s ease,
+    color 0.15s;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.spp-pass-card:first-child .spp-pass-chevron {
+  top: 5px;
+}
+
+.spp-pass-card.spp-expanded .spp-pass-chevron {
+  transform: rotate(0deg);
+  color: var(--accent-text);
+}
+
+.spp-pass-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.spp-pass-primary {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spp-pass-secondary {
+  font-family: var(--font-primary);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(var(--ink-rgb), 0.4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spp-pass-meta {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.spp-pass-aos {
+  font-family: var(--font-primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-text);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.spp-pass-aos.spp-in-progress {
+  color: var(--sev-live);
+}
+
+.spp-pass-detail {
+  font-family: var(--font-primary);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(var(--ink-rgb), 0.4);
+  white-space: nowrap;
+}
+
+.spp-acc-body {
+  display: flex;
+  flex-direction: column;
+  animation: spp-expand 0.18s ease;
+  /* This accordion's left/right inset is 28px (vs SpaceFilter/TrackingPanel's
+     24px) — set once here so it cascades into every BaseDataGrid instance
+     below, which inherit it as a plain CSS custom property regardless of the
+     component boundary. */
+  --ba-grid-section-padding-x: 28px;
+}
+
+@keyframes spp-expand {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.spp-acc-section {
+  padding: 14px 28px 12px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spp-acc-section-title {
+  font-family: var(--font-primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--accent-text);
+  text-transform: uppercase;
+}
+
+/* The label/value grid itself (POSITION DATA / ORBITAL DATA / RADIO) now lives
+   in BaseDataGrid/BaseDataCell — the single source of truth SpaceFilter and
+   TrackingPanel also consume, instead of this file's own duplicate spp-acc-grid/
+   spp-acc-cell/spp-acc-cell-value rules. spp-acc-cell-label stays: the RADIO
+   section's PACKET/NOTES caption lines still use it directly. */
+.spp-acc-cell-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(var(--ink-rgb), 0.35);
+  text-transform: uppercase;
+}
+
+.spp-acc-section--track {
+  padding-top: 16px;
+  padding-bottom: 24px;
+}
+
+.spp-acc-track-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.spp-acc-track-btn {
+  position: relative;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  background: var(--surface-sunken);
+  border: none;
+  cursor: pointer;
+  color: rgba(var(--ink-rgb), 0.5);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    color 0.12s,
+    background 0.12s;
+}
+
+.spp-acc-track-btn:hover {
+  color: var(--accent-text);
+  background: var(--surface-sunken-hover);
+}
+
+.spp-acc-track-btn.spp-acc-track-btn--active {
+  color: var(--accent-text);
+  background: rgba(var(--accent-rgb), 0.12);
+}
+
+.spp-acc-track-btn.spp-acc-track-btn--active:hover {
+  background: rgba(var(--accent-rgb), 0.18);
+}
+
+.spp-acc-notif-btn {
+  position: relative;
+  flex: 0 0 auto;
+  width: 36px;
+  background: var(--surface-sunken);
+  border: none;
+  cursor: pointer;
+  color: rgba(var(--ink-rgb), 0.5);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    color 0.12s,
+    background 0.12s;
+}
+
+.spp-acc-notif-btn:hover {
+  color: var(--accent-text);
+  background: var(--surface-sunken-hover);
+}
+
+.spp-acc-notif-btn.spp-acc-notif-btn--active {
+  color: var(--accent-text);
+  background: rgba(var(--accent-rgb), 0.12);
+}
+
+.spp-acc-notif-btn.spp-acc-notif-btn--active:hover {
+  background: rgba(var(--accent-rgb), 0.18);
+}
+
+.spp-acc-autotune-btn {
+  position: relative;
+  flex: 0 0 auto;
+  width: 36px;
+  background: var(--surface-sunken);
+  border: none;
+  cursor: pointer;
+  color: rgba(var(--ink-rgb), 0.5);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    color 0.12s,
+    background 0.12s;
+}
+
+.spp-acc-autotune-btn:hover {
+  color: var(--accent-text);
+  background: var(--surface-sunken-hover);
+}
+
+.spp-acc-autotune-btn.spp-acc-autotune-btn--active {
+  color: var(--accent-text);
+  background: rgba(var(--accent-rgb), 0.12);
+}
+
+.spp-acc-autotune-btn.spp-acc-autotune-btn--active:hover {
+  background: rgba(var(--accent-rgb), 0.18);
+}
+
+/* Record-on-pass button — beside auto-tune, only enabled once auto-tune is armed
+   (recording needs a live tune to capture). */
+.spp-acc-record-btn {
+  position: relative;
+  flex: 0 0 auto;
+  width: 36px;
+  background: var(--surface-sunken);
+  border: none;
+  cursor: pointer;
+  color: rgba(var(--ink-rgb), 0.5);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    color 0.12s,
+    background 0.12s;
+}
+
+.spp-acc-record-btn:hover:not(:disabled) {
+  color: var(--sev-critical);
+  background: var(--surface-sunken-hover);
+}
+
+.spp-acc-record-btn.spp-acc-record-btn--active {
+  color: var(--sev-critical);
+  background: rgba(var(--sev-critical-rgb), 0.12);
+}
+
+.spp-acc-record-btn.spp-acc-record-btn--active:hover {
+  background: rgba(var(--sev-critical-rgb), 0.18);
+}
+
+.spp-acc-record-btn:disabled {
+  cursor: not-allowed;
+  color: rgba(var(--ink-rgb), 0.18);
+}
+
+/* Inline lock-in conflict warning shown below the button row when an armed sat's
+   passes overlap another armed sat's (only one will actually be tuned). */
+.spp-acc-autotune-warn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 5px 8px;
+  background: rgba(var(--sev-caution-rgb), 0.08);
+  border-left: 2px solid var(--sev-caution-text);
+  color: var(--sev-caution-text);
+  font-size: 10px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.spp-acc-autotune-warn svg {
+  flex: 0 0 auto;
+}
+
+/* The notif / auto-tune icon buttons' hover tooltip (black pill above the
+   button, left-anchored) comes from BaseIconAction's default
+   tooltipSide="top" look. */
+
+.spp-acc-section--polar {
+  padding-top: 14px;
+  padding-bottom: 6px;
+  gap: 8px;
+}
+
+.spp-acc-polar-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.spp-acc-polar-maxel {
+  font-family: var(--font-primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(var(--ink-rgb), 0.32);
+  text-transform: uppercase;
+}
+
+.spp-acc-polar-empty {
+  padding: 18px 0;
+  text-align: left;
+  font-family: var(--font-primary);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: rgba(var(--ink-rgb), 0.28);
+  text-transform: uppercase;
+}
+
+.spp-acc-section--passes {
+  padding-top: 6px;
+  padding-bottom: 4px;
+  gap: 6px;
+}
+
+.spp-acc-passes-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.spp-acc-status {
+  font-family: var(--font-primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(var(--ink-rgb), 0.28);
+  text-transform: uppercase;
+}
+
+.spp-acc-status.spp-acc-status-loading {
+  color: var(--accent-text);
+}
+
+.spp-acc-no-passes {
+  padding: 4px 28px 8px 28px;
+  font-family: var(--font-primary);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: rgba(var(--ink-rgb), 0.28);
+  text-transform: uppercase;
+}
+
+.spp-acc-pass-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0 -28px;
+}
+
+.spp-acc-pass-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 28px;
+}
+
+.spp-acc-pass-card:last-child {
+  padding-bottom: 16px;
+}
+
+.spp-acc-pass-num {
+  display: none;
+}
+
+.spp-acc-pass-times {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.spp-acc-pass-aos-row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.spp-acc-pass-date {
+  font-family: var(--font-primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(var(--ink-rgb), 0.28);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.spp-acc-pass-time {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-strong);
+}
+
+.spp-acc-pass-los {
+  font-family: var(--font-primary);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  color: rgba(var(--ink-rgb), 0.28);
+  text-transform: uppercase;
+}
+
+.spp-acc-pass-meta {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.spp-acc-pass-countdown {
+  font-family: var(--font-primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-text);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.spp-acc-pass-countdown.spp-in-progress {
+  color: var(--sev-live);
+}
+
+.spp-acc-pass-maxel {
+  font-family: var(--font-primary);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  color: rgba(var(--ink-rgb), 0.32);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.spp-message {
+  padding: 24px 28px;
+  font-family: var(--font-primary);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: rgba(var(--ink-rgb), 0.25);
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.6;
+}
+
+.spp-action-btn {
+  background: none;
+  border: 1px solid rgba(var(--ink-rgb), 0.2);
+  cursor: pointer;
+  font-family: var(--font-primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(var(--ink-rgb), 0.5);
+  padding: 5px 10px;
+  text-transform: uppercase;
+  transition:
+    color 0.12s,
+    border-color 0.12s;
+}
+
+.spp-action-btn:hover {
+  color: var(--ink-strong);
+  border-color: rgba(var(--ink-rgb), 0.5);
+}
+
+body:not([data-domain='space']) .spp-filter-toggle,
+body:not([data-domain='space']) .spp-filter-body {
+  display: none;
+}
+
+/* ---- RADIO section ---- */
+/* The grid itself and its "· MODE" suffix span now live in BaseDataGrid
+   (rendered with `bare` so it shares this file's own spp-acc-section flex/gap
+   for the PACKET/NOTES lines below) and BaseDataCell's :slotted(.ba-data-cell-mode). */
+.spp-acc-radio-line {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.spp-acc-radio-text {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(var(--ink-rgb), 0.78);
+}
+.spp-acc-radio-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.spp-acc-radio-list li {
+  position: relative;
+  padding-left: 14px;
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: rgba(var(--ink-rgb), 0.82);
+}
+.spp-acc-radio-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-text);
+  opacity: 0.65;
+}
