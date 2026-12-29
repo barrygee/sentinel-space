@@ -2,11 +2,11 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { setActivePinia, createPinia } from 'pinia'
 import { SatellitePassScheduler, type SatellitePassSchedulerCtx } from './SatellitePassScheduler'
 import { useNotificationsStore } from '@sentinel/shell-api/stores/notifications'
-import { provideFakeRadio } from '@sentinel/shell-api/testing/fakeRadio'
+import { provideFakeListening } from '@sentinel/shell-api/testing/fakeRadio'
 import type {
   RadioRestoreRequest,
   RadioTuneRequest,
-} from '@sentinel/shell-api/shell/radioCapability'
+} from '@sentinel/shell-api/shell/listeningCapability'
 
 const HEADS_UP_LEAD_MS = 5 * 60 * 1000
 const REFRESH_MS = 5 * 60 * 1000
@@ -45,10 +45,10 @@ let fetchResponse: { ok: boolean; body: unknown }
 // What the scheduler's hasTleData check answers (the TLE database has data).
 let tleDataPresent: boolean
 let fetchSpy: ReturnType<typeof vi.fn>
-// What the scheduler asked of the SDR, through the `radio` capability.
+// What the scheduler asked of the SDR, through the `listening` capability.
 let tuneRequests: RadioTuneRequest[]
 let restoreRequests: RadioRestoreRequest[]
-let radio: ReturnType<typeof provideFakeRadio>
+let listening: ReturnType<typeof provideFakeListening>
 
 function makeCtx(overrides: Partial<SatellitePassSchedulerCtx> = {}): SatellitePassSchedulerCtx {
   return {
@@ -82,9 +82,9 @@ beforeEach(() => {
   tleDataPresent = true
   tuneRequests = []
   restoreRequests = []
-  radio = provideFakeRadio()
-  radio.tune.mockImplementation((request) => void tuneRequests.push(request))
-  radio.restore.mockImplementation((request) => void restoreRequests.push(request))
+  listening = provideFakeListening()
+  listening.tune.mockImplementation((request) => void tuneRequests.push(request))
+  listening.restore.mockImplementation((request) => void restoreRequests.push(request))
   fetchSpy = vi.fn(() =>
     Promise.resolve({
       ok: fetchResponse.ok,
@@ -97,7 +97,7 @@ beforeEach(() => {
 })
 
 afterEach(() => {
-  radio.withdraw()
+  listening.withdraw()
   vi.useRealTimers()
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
@@ -495,8 +495,8 @@ describe('SatellitePassScheduler auto-tune track', () => {
     })
     scheduler.stop()
   })
-  it('still leaves its trace, and arms LOS, when no SDR section provides a radio', async () => {
-    radio.withdraw()
+  it('neither tunes nor announces a tune when no SDR section is there to listen with', async () => {
+    listening.withdraw()
     fetchResponse = { ok: true, body: { passes: [makePass(30_000, 600_000)] } }
     flags = { headsUp: false, autoTune: true, record: false }
     const scheduler = new SatellitePassScheduler(makeCtx())
@@ -506,8 +506,7 @@ describe('SatellitePassScheduler auto-tune track', () => {
 
     expect(tuneRequests).toHaveLength(0)
     expect(restoreRequests).toHaveLength(0)
-    const alert = notificationsStore.items.find((i) => i.type === 'autotune')
-    expect(alert!.detail).toBe('Auto-tuning SDR → 145.800 MHz FM')
+    expect(notificationsStore.items).toHaveLength(0)
     scheduler.stop()
   })
 })

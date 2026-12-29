@@ -19,7 +19,7 @@
       >
         <BellIcon :size="14" />
       </BaseIconAction>
-      <template v-if="hasDownlink">
+      <template v-if="hasDownlink && canListen">
         <BaseIconAction
           variant="accessory"
           :active="autoTuneArmed"
@@ -53,7 +53,7 @@
       <!-- Actions the pane adds (the 3D globe toggle). -->
       <slot />
     </BaseIconActionRow>
-    <div v-if="autoTuneArmed && conflictText" class="sat-acc-autotune-warn">
+    <div v-if="canListen && autoTuneArmed && conflictText" class="sat-acc-autotune-warn">
       <svg
         width="12"
         height="12"
@@ -90,6 +90,7 @@
  * The row of satellite actions in an expanded Space accordion — track, pass
  * alerts, and (for a satellite with a downlink) auto-tune and record — plus the
  * warning shown when an armed auto-tune overlaps another armed satellite's pass.
+ * Auto-tune, record and the warning are hidden in an app without the SDR section.
  * The buttons are BaseIconAction's accessory controls (record is the `danger`
  * one, and stays disabled until auto-tune is armed — recording needs a live
  * tune to capture).
@@ -102,6 +103,7 @@ import BaseIconActionRow from '@sentinel/ui/base/BaseIconActionRow.vue'
 import LocationPinIcon from '@sentinel/ui/icons/LocationPinIcon.vue'
 import BellIcon from '@sentinel/ui/icons/BellIcon.vue'
 import RadioIcon from '@sentinel/ui/icons/RadioIcon.vue'
+import { useListening } from '@sentinel/shell-api/shell/useListening'
 
 const props = defineProps<{
   /** The map camera is following this satellite. */
@@ -122,6 +124,8 @@ const emit = defineEmits<{
   'toggle-auto-tune': []
   'toggle-record': []
 }>()
+
+const { available: canListen } = useListening()
 
 const trackLabel = computed(() => (props.following ? 'Untrack satellite' : 'Track satellite'))
 const notifLabel = computed(() => (props.notifying ? 'Disable pass alerts' : 'Enable pass alerts'))

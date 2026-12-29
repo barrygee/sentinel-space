@@ -22,6 +22,7 @@ vi.mock('@sentinel/shell-api/composables/useNotificationSound', () => ({
 }))
 
 import SpacePasses from './SpacePasses.vue'
+import { provideFakeListening } from '@sentinel/shell-api/testing/fakeRadio'
 import { useNotificationsStore } from '@sentinel/shell-api/stores/notifications'
 import {
   isPassNotifEnabled,
@@ -171,6 +172,15 @@ beforeEach(() => {
   global.fetch = vi.fn((url: string | URL | Request, opts?: RequestInit) =>
     (fetchOverride ?? defaultRouter)(String(url), opts),
   ) as unknown as typeof fetch
+})
+
+// Auto-tune and record show only where the SDR section offers the `listening` capability.
+let listening: ReturnType<typeof provideFakeListening>
+beforeEach(() => {
+  listening = provideFakeListening()
+})
+afterEach(() => {
+  listening.withdraw()
 })
 
 // =============================================================================

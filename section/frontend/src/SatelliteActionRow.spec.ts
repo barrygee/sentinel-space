@@ -1,7 +1,8 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { axe } from 'jest-axe'
 import SatelliteActionRow from './SatelliteActionRow.vue'
+import { provideFakeListening } from '@sentinel/shell-api/testing/fakeRadio'
 
 type RowProps = InstanceType<typeof SatelliteActionRow>['$props']
 
@@ -22,11 +23,34 @@ function button(wrapper: ReturnType<typeof mountRow>, name: string) {
   return wrapper.get(`button[aria-label="${name}"]`)
 }
 
+// Auto-tune and record show only where the SDR section offers the `listening` capability.
+let listening: ReturnType<typeof provideFakeListening>
+beforeEach(() => {
+  listening = provideFakeListening()
+})
+afterEach(() => {
+  listening.withdraw()
+})
+
 describe('SatelliteActionRow', () => {
   it('offers track and pass alerts only for a satellite without a downlink', () => {
     const wrapper = mountRow({ hasDownlink: false })
     const names = wrapper.findAll('button').map((item) => item.attributes('aria-label'))
     expect(names).toEqual(['Track satellite', 'Enable pass alerts'])
+    wrapper.unmount()
+  })
+
+  it('hides auto-tune, record and the overlap warning in an app without the SDR section', async () => {
+    const conflictText = 'Overlaps NOAA 19 @ 12:00 — earlier pass keeps the radio'
+    const wrapper = mountRow({ autoTuneArmed: true, recordArmed: true, conflictText })
+    expect(wrapper.text()).toContain(conflictText)
+
+    listening.withdraw()
+    await wrapper.vm.$nextTick()
+
+    const names = wrapper.findAll('button').map((item) => item.attributes('aria-label'))
+    expect(names).toEqual(['Track satellite', 'Enable pass alerts'])
+    expect(wrapper.find('.sat-acc-autotune-warn').exists()).toBe(false)
     wrapper.unmount()
   })
 
