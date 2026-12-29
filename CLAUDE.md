@@ -20,7 +20,7 @@ the platform repo: `docs/split/PLAN.md` and `docs/split/HANDOFF.md`, newest on i
 | `section/frontend/` | `@sentinel/section-space` |
 | `sentinel-app.json` | The app's id, title, ports (8120 to 8129) and components |
 | `pyproject.toml`, `uv.lock` | One venv for the whole app, at the platform's tested versions |
-| `conftest.py` | Loads the platform's test fixtures from the submodule |
+| `conftest.py`, `app_tests/` | Loads the platform's test fixtures from the submodule; the tests of the app's own files |
 | `install.sh` | A copy of the platform's `scripts/install/app-install.sh` |
 
 ## Commands
