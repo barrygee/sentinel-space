@@ -1,0 +1,6 @@
+{
+    "id": "space",
+    "title": "Sentinel Space",
+    "portBase": 8120,
+    "components": ["space", "docs"]
+}
