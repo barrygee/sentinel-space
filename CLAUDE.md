@@ -3,8 +3,8 @@
 `sentinel-space` is the standalone Sentinel Space app: the Space section (satellites) on the shared platform,
 `sentinel-platform`, mounted as a git submodule at `sentinel/` and pinned to a tag.
 
-**Status: being split out of Sentinel.** The backend and the web app run; the native install comes next. The plan and the handoff are in
-the platform repo: `docs/split/PLAN.md` and `docs/split/HANDOFF.md`, newest on its `main`, not in the pinned submodule.
+**Status: complete as an app of its own**: the backend, the web app and the native install. The other sections are still being split out of
+Sentinel. The plan and the handoff are in the platform repo: `docs/split/PLAN.md` and `docs/split/HANDOFF.md`, newest on its `main`, not in the pinned submodule.
 
 ## Rules
 - `~/code/Sentinel` is the original app and is **read-only**.
@@ -27,6 +27,7 @@ the platform repo: `docs/split/PLAN.md` and `docs/split/HANDOFF.md`, newest on i
 | `pyproject.toml`, `uv.lock` | One venv for the whole app, at the platform's tested versions |
 | `conftest.py`, `app_tests/` | Loads the platform's test fixtures from the submodule; the tests of the app's own files |
 | `install.sh` | A copy of the platform's `scripts/install/app-install.sh` |
+| `README.md` | For users: install, first settings, everyday commands. Update it when any of them change |
 
 ## Commands
 ```bash
