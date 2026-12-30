@@ -1,8 +1,9 @@
-import { beforeEach, describe, it, expect } from 'vitest'
+import { beforeEach, describe, it, expect, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { axe } from 'jest-axe'
 import SatelliteAccordionBody from './SatelliteAccordionBody.vue'
+import { provideFakeListening } from '@sentinel/shell-api/testing/fakeRadio'
 import SatTelemetryGrids from './SatTelemetryGrids.vue'
 import SatRadioInfoSection from './SatRadioInfoSection.vue'
 import SatelliteActionRow from './SatelliteActionRow.vue'
@@ -60,6 +61,15 @@ function mountBody(overrides: Partial<BodyProps> = {}) {
     attachTo: document.body,
   })
 }
+
+// Auto-tune and record show only where the SDR section offers the `listening` capability.
+let listening: ReturnType<typeof provideFakeListening>
+beforeEach(() => {
+  listening = provideFakeListening()
+})
+afterEach(() => {
+  listening.withdraw()
+})
 
 describe('SatelliteAccordionBody', () => {
   // The action row's Add to map button reads the Space store.

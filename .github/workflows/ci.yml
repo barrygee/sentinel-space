@@ -1,0 +1,122 @@
+# This app's gates: its backend, its web package, the build and the browser specs.
+# The platform (the sentinel/ submodule) is checked in its own repo.
+#
+# The platform's repo is private, and a workflow's own token reads only this one.
+# So every job checks out with PLATFORM_READ_TOKEN: a fine-grained GitHub token
+# with read-only "Contents" access to this repo and sentinel-platform, saved as
+# an Actions secret here.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Cancel superseded runs on the same ref to save CI minutes.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: backend (ruff + pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+          token: ${{ secrets.PLATFORM_READ_TOKEN }}
+          persist-credentials: false
+
+      # setup-uv has no moving major tag, so pin the exact release.
+      - uses: astral-sh/setup-uv@v8.2.0
+        with:
+          enable-cache: true
+
+      - name: Install (locked versions)
+        run: uv sync --locked
+
+      - name: Lint (ruff check)
+        run: uv run ruff check .
+
+      - name: Format check (ruff format)
+        run: uv run ruff format --check .
+
+      - name: Import boundaries (import-linter)
+        run: uv run lint-imports --config pyproject.toml
+
+      - name: Tests (pytest)
+        run: uv run pytest
+
+  web:
+    name: web (eslint + typecheck + vitest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+          token: ${{ secrets.PLATFORM_READ_TOKEN }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint (ESLint + Prettier)
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Tests + coverage (vitest, 100% gate)
+        run: npm run test:coverage
+
+  e2e:
+    name: build + e2e (Playwright + axe-core)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+          token: ${{ secrets.PLATFORM_READ_TOKEN }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # An install serves the committed build. A warning and not a failure:
+      # builds on macOS and Linux have not been shown to be identical.
+      - name: Compare with the committed spa-dist
+        run: |
+          if [ -n "$(git status --porcelain -- spa-dist)" ]; then
+            echo "::warning::spa-dist/ differs from this build. If the web code changed, run 'npm run build' and commit it."
+            git status --short -- spa-dist
+          fi
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser and accessibility specs
+        run: npm run test:e2e
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
