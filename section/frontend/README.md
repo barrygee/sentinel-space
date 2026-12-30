@@ -5,9 +5,7 @@ The **Space** section of Sentinel — Satellites: the globe view, SGP4 tracks an
 It registers itself with the shell in `src/section.ts` (routes, nav, sidebar,
 settings, notifications, capabilities) and imports only `@sentinel/ui`,
 `@sentinel/shell-api`, `@sentinel/map-kit` and its own files — never another
-section or the SPA. In P4 of
-[`docs/plans/section-containers.md`](../../../../docs/plans/section-containers.md)
-it becomes a Module Federation remote the shell loads at runtime.
+section or the shell. The app's build makes it a Module Federation remote, which the shell loads at runtime.
 
 ```bash
 npm run lint -w @sentinel/section-space
