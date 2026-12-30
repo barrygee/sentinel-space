@@ -27,6 +27,7 @@ Sentinel. The plan and the handoff are in the platform repo: `docs/split/PLAN.md
 | `pyproject.toml`, `uv.lock` | One venv for the whole app, at the platform's tested versions |
 | `conftest.py`, `app_tests/` | Loads the platform's test fixtures from the submodule; the tests of the app's own files |
 | `install.sh` | A copy of the platform's `scripts/install/app-install.sh` |
+| `docs/getting-started.md` | The guide the app shows at `/getting-started/`. Links must be full `https://` addresses |
 | `README.md` | For users: install, first settings, everyday commands. Update it when any of them change |
 
 ## Commands

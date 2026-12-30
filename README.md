@@ -31,12 +31,12 @@ It takes a few minutes, and everything it downloads stays in this folder. Sentin
 Open **Settings**, the gear at the bottom right:
 
 1. **App Settings › NAME & LOCATION:** set your latitude and longitude, then **APPLY CHANGES**. Passes are worked out for this place.
-2. **App Settings › Offline Maps:** choose an area, or press **WHOLE WORLD**. The flat map needs this; the globe doesn't.
-3. **SPACE › Data Source:** choose a category, such as **Amateur Radio**, then **UPDATE TLE**. This downloads its orbit data from [CelesTrak](https://celestrak.org). Without internet, load a file under **TLE Import** instead.
+2. **App Settings › MAP › Offline Maps:** draw an area, or press **WHOLE WORLD**. The flat map needs this; the globe doesn't.
+3. **SPACE › DATA SOURCES › Data Source:** choose a category, such as **Space Stations**, then **UPDATE TLE**. This downloads its orbit data from [CelesTrak](https://celestrak.org). Without internet, load a file under **TLE Import** instead.
 
 Update the orbit data at least every 30 days: older data is not used, because positions worked out from it drift too far.
 
-> The **Getting started** guide inside the app is still the one for the full Sentinel. Its commands, folder and port are not this app's: use the ones on this page.
+The [Getting started guide](docs/getting-started.md) goes through this step by step, up to your first pass alert. It is also inside the app, at `/getting-started/`.
 
 ## Everyday use
 
