@@ -45,8 +45,6 @@ npm run test:coverage                # held at 100%
 npm run test:e2e                     # tests spa-dist/, so build first
 ```
 
-CI needs the `PLATFORM_READ_TOKEN` secret; `.github/workflows/ci.yml` says what it must be.
-
 ## Moving the platform pin
 Check out the new tag in `sentinel/`, refresh `constraint-dependencies` in `pyproject.toml` (its comment gives the
 command) and run `uv lock`. For npm, copy any change to the platform's `overrides` into `package.json` (npm reads them only
