@@ -1,10 +1,6 @@
 # This app's gates: its backend, its web package, the build and the browser specs.
 # The platform (the sentinel/ submodule) is checked in its own repo.
-#
-# The platform's repo is private, and a workflow's own token reads only this one.
-# So every job checks out with PLATFORM_READ_TOKEN: a fine-grained GitHub token
-# with read-only "Contents" access to this repo and sentinel-platform, saved as
-# an Actions secret here.
+# Both repos are public, so the checkouts need no token of their own.
 name: ci
 
 on:
@@ -29,7 +25,6 @@ jobs:
       - uses: actions/checkout@v6
         with:
           submodules: true
-          token: ${{ secrets.PLATFORM_READ_TOKEN }}
           persist-credentials: false
 
       # setup-uv has no moving major tag, so pin the exact release.
@@ -59,7 +54,6 @@ jobs:
       - uses: actions/checkout@v6
         with:
           submodules: true
-          token: ${{ secrets.PLATFORM_READ_TOKEN }}
           persist-credentials: false
 
       - uses: actions/setup-node@v6
@@ -85,7 +79,6 @@ jobs:
       - uses: actions/checkout@v6
         with:
           submodules: true
-          token: ${{ secrets.PLATFORM_READ_TOKEN }}
           persist-credentials: false
 
       - uses: actions/setup-node@v6
