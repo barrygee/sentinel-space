@@ -1,5 +1,5 @@
 # The Space section's backend: `sentinel_space` (router, services, models, lifecycle).
-# Installed editable into the venv of the app that runs it: this repo's, or the suite's.
+# Installed editable into the venv of the app that runs it: this repo's, or Sentinel's.
 # It also imports `backend`, the platform's core, which can't be declared here because it
 # is not an installable package; the app's own pyproject.toml brings it.
 [project]
